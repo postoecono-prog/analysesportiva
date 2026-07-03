@@ -1,0 +1,13 @@
+async function isPremium() {
+    let user = localStorage.getItem("user");
+
+    let res = await fetch("https://SEU-SERVIDOR/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user })
+    });
+
+    let data = await res.json();
+
+    return data.premium;
+}

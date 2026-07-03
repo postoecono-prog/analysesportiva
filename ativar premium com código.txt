@@ -1,0 +1,24 @@
+function ativarPremium() {
+    let codigo = document.getElementById("codigo").value.toUpperCase();
+
+    let codigos = JSON.parse(localStorage.getItem("codigos")) || {};
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+    let user = localStorage.getItem("currentUser");
+
+    if (!codigos[codigo] || codigos[codigo].usado) {
+        alert("Código inválido");
+        return;
+    }
+
+    let dias = codigos[codigo].tipo === "semanal" ? 7 : 30;
+
+    users[user].premium = true;
+    users[user].expira = Date.now() + (dias * 24 * 60 * 60 * 1000);
+
+    codigos[codigo].usado = true;
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("codigos", JSON.stringify(codigos));
+
+    alert("Premium ativado por " + dias + " dias!");
+}

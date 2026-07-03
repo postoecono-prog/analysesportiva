@@ -1,0 +1,14 @@
+async function ativar() {
+    let user = localStorage.getItem("user");
+    let codigo = document.getElementById("codigo").value;
+
+    let res = await fetch("https://SEU-SERVIDOR/ativar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user, codigo })
+    });
+
+    let data = await res.json();
+
+    alert(JSON.stringify(data));
+}

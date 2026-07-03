@@ -1,0 +1,6 @@
+<h2>Admin</h2>
+
+<button onclick="gerarCodigo('semanal')">Gerar Semanal (7 dias)</button>
+<button onclick="gerarCodigo('mensal')">Gerar Mensal (30 dias)</button>
+
+<script src="js/admin.js"></script>

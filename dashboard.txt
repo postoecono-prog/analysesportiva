@@ -1,0 +1,5 @@
+<h2>Bem-vindo ao painel</h2>
+
+<div>
+    <button onclick="location.href='premium.html'">Área Premium</button>
+</div>

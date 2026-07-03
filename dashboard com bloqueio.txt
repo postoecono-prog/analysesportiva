@@ -1,0 +1,11 @@
+<h2>Dashboard</h2>
+
+<script>
+if (isPremium()) {
+    document.write("<h3>🔥 Acesso Premium Liberado</h3>");
+    document.write("<p>Análises avançadas aparecem aqui</p>");
+} else {
+    document.write("<h3>Área gratuita</h3>");
+    document.write("<p>Conteúdo limitado</p>");
+}
+</script>

@@ -1,0 +1,4 @@
+if (!isPremium()) {
+    alert("Área Premium bloqueada");
+    window.location.href = "dashboard.html";
+}

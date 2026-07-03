@@ -1,0 +1,19 @@
+function isPremium() {
+    let user = localStorage.getItem("currentUser");
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+
+    if (!user || !users[user]) return false;
+
+    let data = users[user];
+
+    if (!data.premium) return false;
+
+    // verifica expiração
+    if (data.expira && Date.now() > data.expira) {
+        data.premium = false;
+        localStorage.setItem("users", JSON.stringify(users));
+        return false;
+    }
+
+    return true;
+}

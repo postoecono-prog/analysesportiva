@@ -1,0 +1,11 @@
+async function gerar(tipo) {
+    let res = await fetch("https://SEU-SERVIDOR/admin/codigo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tipo })
+    });
+
+    let data = await res.json();
+
+    alert("Código gerado: " + data.codigo);
+}

@@ -1,0 +1,10 @@
+function login() {
+    const user = document.getElementById("user").value;
+
+    if (user.length > 2) {
+        localStorage.setItem("user", user);
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Digite um usuário válido");
+    }
+}
